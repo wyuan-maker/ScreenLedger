@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屏幕使用时长监视器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">◷</span>
+    <div>
+      <strong>屏幕使用时长</strong>
+      <small id="rangeLabel">本地存储 · 仅本机可见</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="timeline" class="active">每日时间轴</button>
+    <button data-tab="apps">应用排行</button>
+    <button data-tab="trend">时长趋势</button>
+    <button data-tab="calendar">月历热力图</button>
+    <button data-tab="report">日报 / 周报</button>
+    <button data-tab="settings">设置</button>
+  </nav>
+</header>
+
+<main>
+  <div id="summary" class="summary-cards"></div>
+
+  <section class="tab-panel active" id="panel-timeline">
+    <div class="toolbar">
+      <h2>每日时间轴</h2>
+      <div class="toolbar-actions">
+        <button class="ghost" id="timelinePrev">‹ 前一天</button>
+        <input type="date" id="timelineDate">
+        <button class="ghost" id="timelineNext">后一天 ›</button>
+        <button class="primary" id="timelineToday">今天</button>
+      </div>
+    </div>
+    <div class="card chart-card"><div id="timelineView" class="chart"></div></div>
+    <div class="card"><div id="timelineApps" class="mini-apps"></div></div>
+  </section>
+
+  <section class="tab-panel" id="panel-apps">
+    <div class="toolbar">
+      <h2>应用排行与占比</h2>
+      <div class="toolbar-actions">
+        <button class="ghost range-btn" data-range="1">今天</button>
+        <button class="ghost range-btn active" data-range="7">近 7 天</button>
+        <button class="ghost range-btn" data-range="30">近 30 天</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card chart-card"><div id="appsBars" class="chart"></div></div>
+      <div class="card chart-card"><div id="appsPie" class="chart"></div></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-trend">
+    <div class="toolbar">
+      <h2>每日总时长趋势</h2>
+      <div class="toolbar-actions">
+        <button class="ghost trend-btn" data-days="7">7 天</button>
+        <button class="ghost trend-btn active" data-days="30">30 天</button>
+        <button class="ghost trend-btn" data-days="90">90 天</button>
+      </div>
+    </div>
+    <div class="card chart-card"><div id="trendView" class="chart"></div></div>
+  </section>
+
+  <section class="tab-panel" id="panel-calendar">
+    <div class="toolbar">
+      <h2>月历热力图</h2>
+      <div class="toolbar-actions">
+        <button class="ghost" id="calPrev">‹</button>
+        <strong id="calMonth">—</strong>
+        <button class="ghost" id="calNext">›</button>
+      </div>
+    </div>
+    <div class="card chart-card"><div id="calendarView" class="chart"></div></div>
+    <p class="hint">颜色越深表示当天使用时长越长。点击某天可跳转到当天时间轴。</p>
+  </section>
+
+  <section class="tab-panel" id="panel-report">
+    <div class="toolbar">
+      <h2>汇总报告</h2>
+      <div class="toolbar-actions">
+        <button class="ghost report-btn active" data-kind="day">日报</button>
+        <button class="ghost report-btn" data-kind="week">周报</button>
+        <input type="date" id="reportDate">
+        <button class="ghost" id="reportPrev">‹</button>
+        <button class="ghost" id="reportNext">›</button>
+      </div>
+    </div>
+    <div id="reportView"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-settings">
+    <div class="toolbar"><h2>设置</h2></div>
+    <div class="card settings-card">
+      <div class="setting-row">
+        <div><strong>数据保留时长</strong><p>过期记录将在启动时自动清理</p></div>
+        <select id="setRetention">
+          <option value="30">30 天</option>
+          <option value="90">90 天</option>
+          <option value="365">365 天</option>
+          <option value="permanent">永久保留</option>
+        </select>
+      </div>
+      <div class="setting-row" id="autostartRow">
+        <div><strong>开机自启</strong><p>Windows 端随系统启动并缩到托盘</p></div>
+        <label class="switch"><input type="checkbox" id="setAutostart"><span></span></label>
+      </div>
+      <div class="setting-row">
+        <div><strong>记录状态</strong><p>暂停后不再累计时长</p></div>
+        <button class="primary" id="setPause">暂停记录</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>数据目录</strong><p id="dataPathLabel">项目 data/windows/usage.db</p></div>
+        <button class="ghost" id="setCleanup">立即清理过期数据</button>
+      </div>
+    </div>
+    <div id="settingsMsg" class="msg"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

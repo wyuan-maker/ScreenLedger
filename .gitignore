@@ -1,0 +1,9 @@
+data/
+.workbuddy/
+__pycache__/
+*.pyc
+build/
+dist/
+*.apk
+.gradle/
+local.properties
