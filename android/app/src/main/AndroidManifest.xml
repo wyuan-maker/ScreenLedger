@@ -10,7 +10,7 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@android:drawable/ic_dialog_dialer"
+        android:icon="@mipmap/ic_launcher"
         android:label="屏幕使用时长"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">

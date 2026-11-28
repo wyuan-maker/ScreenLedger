@@ -26,7 +26,7 @@ python -m pip install -r windows/requirements.txt
 
 ## Android 端
 
-完整 Kotlin 工程在 `android/`，需用 Android Studio 构建 APK（本机当前无 Android SDK）。详见 [android/README.md](android/README.md)。
+已打包 APK：`屏幕使用时长监视器-v1.0.0.apk`（项目根目录），可直接安装到 Android 8.0+ 手机。Kotlin 源码工程在 `android/`，构建细节见 [android/README.md](android/README.md)。
 
 ## 视图
 

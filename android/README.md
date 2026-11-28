@@ -1,6 +1,8 @@
 # Android 端构建说明
 
-本机当前没有安装 Android SDK，因此 APK 需要在装有 Android Studio 的环境中构建。源码本身是完整的 Kotlin 工程。
+APK 已在本机打包完成：`屏幕使用时长监视器-v1.0.0.apk`（项目根目录），可直接安装到 Android 8.0+ 设备。
+
+本机复现构建使用的 SDK 位于 `E:\ai-course\code\projects\notebook\.tools\android-sdk`（platform 34 + build-tools 34.0.0），Gradle 8.7 与 AGP 8.5.2、Kotlin 1.9.24 均来自本机缓存，可完全离线构建。工程不依赖任何第三方 AndroidX 库。
 
 ## 前置条件
 
